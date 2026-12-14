@@ -4,20 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 
 export function DroneShowreelPlayer() {
-  const AERIAL_START_SEC = 2.2;
   const videoRef = useRef<HTMLVideoElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
   const [userPaused, setUserPaused] = useState(false);
-
-  function seekToAerialOpening() {
-    const video = videoRef.current;
-    if (!video) return;
-    if (video.duration && video.duration > AERIAL_START_SEC + 1 && video.currentTime < AERIAL_START_SEC) {
-      video.currentTime = AERIAL_START_SEC;
-    }
-  }
 
   useEffect(() => {
     const video = videoRef.current;
@@ -81,18 +72,14 @@ export function DroneShowreelPlayer() {
       <div className="relative aspect-[16/9] w-full max-h-[600px] bg-surface-soft">
         <video
           ref={videoRef}
-          src="/media/drone-showreel.mp4#t=2.2"
+          src="/media/drone-showreel.mp4"
+          autoPlay
           muted={muted}
           loop
           playsInline
-          preload="metadata"
-          onLoadedMetadata={seekToAerialOpening}
-          onTimeUpdate={() => {
-            const v = videoRef.current;
-            if (v && v.currentTime < 1.5 && v.duration > AERIAL_START_SEC + 1) {
-              v.currentTime = AERIAL_START_SEC;
-            }
-          }}
+          preload="auto"
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
           aria-label="Yggdrasil Technologies commercial DJI aerial showreel clip"
           className="h-full w-full object-cover"
         />

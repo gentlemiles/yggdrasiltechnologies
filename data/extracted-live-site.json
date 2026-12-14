@@ -1,0 +1,116 @@
+{
+  "extractedAt": "2026-12-14",
+  "sourceUrl": "https://yggdrasiltechnologies.com/",
+  "sourcePlatform": "Hostinger AI Website Builder (Zyro)",
+  "sitemapLastModified": "2026-01-11T22:15:01.000Z",
+  "company": {
+    "legalName": "Yggdrasil Technologies Ltd",
+    "rcNumber": "RC 9111368",
+    "headquarters": "Gwarinpa, Abuja, Nigeria",
+    "founder": "Jeremiah Ogunkunle",
+    "metaDescription": "Explore the portfolio of Jeremiah Ogunkunle, a senior systems architect and founder of Yggdrasil Technologies, specializing in enterprise infrastructure and backend systems. Discover the future of African cloud technology."
+  },
+  "socials": {
+    "instagram": "https://www.instagram.com/lord.oguns",
+    "linkedin": "https://www.linkedin.com/in/jeremiah-ogunkunle-1bb77919a",
+    "x": "https://x.com/gentle_miles",
+    "github": "https://github.com/gentlemiles",
+    "legacyBrokenGithubUrl": "https://github.com/repos?q=owner:@me"
+  },
+  "salvagedHeadings": [
+    "Nice to meet you,",
+    "I am Jeremiah",
+    "Web designer, passionate about creating lovable user experiences and helping the business to grow.",
+    "Few of my projects",
+    "Let's build something great together"
+  ],
+  "salvagedLocalAssets": [
+    "public/brand/yggdrasil-logo-dark.png",
+    "public/images/founder-portrait.jpeg",
+    "public/images/salvaged/live-site-founder.jpeg",
+    "public/images/salvaged/ipad-pro-mockup.png",
+    "public/images/salvaged/iphone-multiple-screens-mockup.png",
+    "public/images/salvaged/clean-browser-mockup.png",
+    "public/media/drone-showreel.mp4"
+  ],
+  "projects": [
+    {
+      "slug": "slot-savvy",
+      "title": "Slot-Savvy",
+      "onLiveSite": true,
+      "githubUrl": "https://github.com/gentlemiles/slot-savvy-sched",
+      "githubVisibility": "private",
+      "primaryLanguage": "TypeScript",
+      "salvagedImage": "/images/salvaged/ipad-pro-mockup.png"
+    },
+    {
+      "slug": "medipro-app",
+      "title": "MediPro App",
+      "onLiveSite": true,
+      "githubUrl": null,
+      "githubVisibility": "unlisted",
+      "primaryLanguage": "TypeScript",
+      "salvagedImage": "/images/salvaged/iphone-multiple-screens-mockup.png"
+    },
+    {
+      "slug": "quickpayslip-pro",
+      "title": "QuickPayslip Pro",
+      "onLiveSite": true,
+      "githubUrl": "https://github.com/gentlemiles/instant-pay-slip",
+      "githubVisibility": "private",
+      "primaryLanguage": "TypeScript",
+      "salvagedImage": "/images/salvaged/clean-browser-mockup.png"
+    },
+    {
+      "slug": "inventra",
+      "title": "Inventra",
+      "onLiveSite": true,
+      "githubUrl": "https://github.com/gentlemiles/inventry-quest",
+      "githubVisibility": "private",
+      "primaryLanguage": "TypeScript",
+      "salvagedImage": "/images/salvaged/ipad-pro-mockup.png"
+    },
+    {
+      "slug": "lifestyleng",
+      "title": "LifestyleNG",
+      "onLiveSite": false,
+      "githubUrl": "https://github.com/gentlemiles/lifestyleng",
+      "githubVisibility": "public",
+      "primaryLanguage": "TypeScript",
+      "githubDescription": "LifestyleNG is a registered lifestyle brand operating under Lifestyle Boutique, with its business operations based in Abuja, Nigeria. Bringing together four essential lifestyle services under one brand."
+    },
+    {
+      "slug": "attendance-tracker",
+      "title": "Attendance Tracker",
+      "onLiveSite": false,
+      "githubUrl": "https://github.com/gentlemiles/attendance-tracker",
+      "githubVisibility": "public",
+      "primaryLanguage": "TypeScript",
+      "githubDescription": "A simple mobile app for small scale businesses."
+    },
+    {
+      "slug": "ronnie-royal-college",
+      "title": "Ronnie Royal College",
+      "onLiveSite": false,
+      "githubUrl": "https://github.com/gentlemiles/ronnie-royal-college",
+      "githubVisibility": "private",
+      "primaryLanguage": "TypeScript"
+    },
+    {
+      "slug": "ayo-cross",
+      "title": "Ayo Cross",
+      "onLiveSite": false,
+      "githubUrl": "https://github.com/gentlemiles/ayo-cross",
+      "githubVisibility": "public",
+      "primaryLanguage": "HTML"
+    },
+    {
+      "slug": "rcf-platform",
+      "title": "RCF Digital Portal",
+      "onLiveSite": false,
+      "githubUrl": "https://github.com/gentlemiles/RCF",
+      "githubVisibility": "public",
+      "primaryLanguage": "JavaScript"
+    }
+  ]
+}

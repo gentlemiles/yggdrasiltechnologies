@@ -99,10 +99,15 @@ export function Hero3DCanvas({
       role="img"
       aria-label={label}
       className={cn(
-        "relative h-[320px] w-full overflow-hidden rounded-xl border border-hairline bg-canvas sm:h-[380px] lg:h-[430px]",
+        "relative h-[320px] w-full overflow-hidden rounded-xl border border-hairline bg-canvas bg-circuit-grid sm:h-[380px] lg:h-[430px]",
         className
       )}
     >
+      {/* Subtle architectural rim-light spotlight behind the 3D canvas */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(250,204,21,0.14),rgba(17,17,19,0.2)_48%,transparent_75%)]"
+      />
       {canRender3D ? (
         <>
           <LazyHero3DSceneInner

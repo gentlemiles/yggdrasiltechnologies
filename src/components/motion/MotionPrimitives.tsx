@@ -355,60 +355,62 @@ export function KineticHeadline({
         </div>
       </div>
 
-      {/* Fixed min-height container prevents Cumulative Layout Shift across all 3 beats */}
-      <button
-        type="button"
-        onClick={advance}
-        title="Click to advance sequence"
-        className="group relative block min-h-[5.5rem] w-full cursor-pointer text-left sm:min-h-[6.75rem] lg:min-h-[8rem]"
-      >
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.span
-            key={activeBeat.text}
-            initial={
-              prefersReduced
-                ? { opacity: 1 }
-                : activeBeat.tone === "pop"
-                  ? { y: "65%", opacity: 0, scale: 0.94 }
-                  : activeBeat.tone === "slide"
-                    ? { x: -28, opacity: 0 }
-                    : { y: "100%", opacity: 0, letterSpacing: "0.04em" }
-            }
-            animate={
-              prefersReduced
-                ? { opacity: 1 }
-                : activeBeat.tone === "pop"
-                  ? { y: "0%", opacity: 1, scale: 1 }
-                  : activeBeat.tone === "slide"
-                    ? { x: 0, opacity: 1 }
-                    : { y: "0%", opacity: 1, letterSpacing: "-0.035em" }
-            }
-            exit={prefersReduced ? { opacity: 1 } : { y: "-55%", opacity: 0 }}
-            transition={
-              prefersReduced
-                ? { duration: 0.01 }
-                : activeBeat.tone === "pop"
-                  ? { type: "spring", stiffness: 460, damping: 22 }
-                  : activeBeat.tone === "slide"
-                    ? { duration: 0.42, ease: EDITORIAL_EASE }
-                    : { duration: 0.48, ease: [0.16, 1, 0.3, 1] }
-            }
-            className="block font-display text-4xl leading-[1.02] font-bold tracking-[-0.035em] text-ink sm:text-6xl lg:text-7xl"
-          >
-            <span className="relative inline-block">
-              {activeBeat.text}
-              {activeBeat.tone === "lock" && (
-                <motion.span
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{ duration: 0.45, delay: 0.14, ease: EDITORIAL_EASE }}
-                  className="mt-2 block h-1.5 w-full origin-left rounded-full bg-accent shadow-[0_0_24px_rgba(250,204,21,0.55)]"
-                />
-              )}
-            </span>
-          </motion.span>
-        </AnimatePresence>
-      </button>
+      {/* Fixed min-height semantic h1 container prevents Cumulative Layout Shift across all 3 beats */}
+      <h1 className="m-0">
+        <button
+          type="button"
+          onClick={advance}
+          title="Click to advance sequence"
+          className="group relative block min-h-[5.5rem] w-full cursor-pointer text-left sm:min-h-[6.75rem] lg:min-h-[8rem]"
+        >
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.span
+              key={activeBeat.text}
+              initial={
+                prefersReduced
+                  ? { opacity: 1 }
+                  : activeBeat.tone === "pop"
+                    ? { y: "65%", opacity: 0, scale: 0.94 }
+                    : activeBeat.tone === "slide"
+                      ? { x: -28, opacity: 0 }
+                      : { y: "100%", opacity: 0, letterSpacing: "0.04em" }
+              }
+              animate={
+                prefersReduced
+                  ? { opacity: 1 }
+                  : activeBeat.tone === "pop"
+                    ? { y: "0%", opacity: 1, scale: 1 }
+                    : activeBeat.tone === "slide"
+                      ? { x: 0, opacity: 1 }
+                      : { y: "0%", opacity: 1, letterSpacing: "-0.035em" }
+              }
+              exit={prefersReduced ? { opacity: 1 } : { y: "-55%", opacity: 0 }}
+              transition={
+                prefersReduced
+                  ? { duration: 0.01 }
+                  : activeBeat.tone === "pop"
+                    ? { type: "spring", stiffness: 460, damping: 22 }
+                    : activeBeat.tone === "slide"
+                      ? { duration: 0.42, ease: EDITORIAL_EASE }
+                      : { duration: 0.48, ease: [0.16, 1, 0.3, 1] }
+              }
+              className="block font-display text-4xl leading-[1.02] font-bold tracking-[-0.035em] text-ink sm:text-6xl lg:text-7xl"
+            >
+              <span className="relative inline-block">
+                {activeBeat.text}
+                {activeBeat.tone === "lock" && (
+                  <motion.span
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ duration: 0.45, delay: 0.14, ease: EDITORIAL_EASE }}
+                    className="mt-2 block h-1.5 w-full origin-left rounded-full bg-accent shadow-[0_0_24px_rgba(250,204,21,0.55)]"
+                  />
+                )}
+              </span>
+            </motion.span>
+          </AnimatePresence>
+        </button>
+      </h1>
     </div>
   );
 }

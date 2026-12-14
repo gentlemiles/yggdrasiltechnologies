@@ -79,29 +79,29 @@ function ObsidianMonolithRig({ paused }: { paused: boolean }) {
         <mesh castShadow receiveShadow>
           <boxGeometry args={[1.45, 2.05, 1.45]} />
           <meshStandardMaterial
-            color="#111113"
-            metalness={0.62}
-            roughness={0.34}
+            color="#24242d"
+            metalness={0.22}
+            roughness={0.38}
           />
-          <Edges threshold={15} color="#facc15" />
+          <Edges threshold={15} color="#ffd60a" />
         </mesh>
 
         {/* Inner High-Voltage Core Strip */}
         <mesh position={[0, 0, 0.74]}>
-          <boxGeometry args={[0.14, 1.4, 0.04]} />
+          <boxGeometry args={[0.16, 1.48, 0.05]} />
           <meshStandardMaterial
             color="#ffd60a"
             emissive="#facc15"
-            emissiveIntensity={1.2}
-            roughness={0.2}
+            emissiveIntensity={1.85}
+            roughness={0.18}
           />
         </mesh>
       </Float>
 
       {/* Orbital Telemetry Ring */}
       <mesh ref={ringRef} rotation={[Math.PI / 2.4, 0.25, 0]}>
-        <torusGeometry args={[2.35, 0.014, 12, 72]} />
-        <meshBasicMaterial color="#facc15" transparent opacity={0.42} />
+        <torusGeometry args={[2.35, 0.02, 14, 80]} />
+        <meshBasicMaterial color="#facc15" transparent opacity={0.78} />
       </mesh>
 
       {/* Floating Low-Poly Matte Obsidian & Electric Yellow Cubes */}
@@ -117,19 +117,19 @@ function ObsidianMonolithRig({ paused }: { paused: boolean }) {
             {c.accent ? (
               <meshStandardMaterial
                 color="#facc15"
-                emissive="#eab308"
-                emissiveIntensity={0.35}
-                metalness={0.25}
-                roughness={0.28}
+                emissive="#facc15"
+                emissiveIntensity={0.65}
+                metalness={0.15}
+                roughness={0.25}
               />
             ) : (
               <meshStandardMaterial
-                color="#1c1c21"
-                metalness={0.55}
+                color="#2c2c36"
+                metalness={0.2}
                 roughness={0.42}
               />
             )}
-            <Edges threshold={15} color={c.accent ? "#09090b" : "#3f3f46"} />
+            <Edges threshold={15} color={c.accent ? "#09090b" : "#a1a1aa"} />
           </mesh>
         </Float>
       ))}
@@ -178,24 +178,24 @@ function DatacenterTopologyRig({ paused }: { paused: boolean }) {
   return (
     <group ref={groupRef} position={[0, -0.15, 0]}>
       {/* Base Circuit-Root Floor Plane */}
-      <gridHelper args={[7, 14, "#facc15", "#27272a"]} position={[0, -1.35, 0]} />
+      <gridHelper args={[7, 14, "#facc15", "#3f3f46"]} position={[0, -1.35, 0]} />
 
       {/* Modular Server Rack Monoliths */}
       {racks.map((rack, i) => (
         <group key={i} position={[rack.x, -1.35 + rack.h / 2, rack.z]}>
           <mesh>
             <boxGeometry args={[0.82, rack.h, 0.92]} />
-            <meshStandardMaterial color="#111113" metalness={0.65} roughness={0.35} />
-            <Edges threshold={15} color={rack.active ? "#facc15" : "#3f3f46"} />
+            <meshStandardMaterial color="#23232c" metalness={0.22} roughness={0.38} />
+            <Edges threshold={15} color={rack.active ? "#ffd60a" : "#71717a"} />
           </mesh>
           {/* LED Telemetry Slots */}
           {[-0.65, -0.25, 0.15, 0.55].map((yOffset, slotIdx) => (
             <mesh key={slotIdx} position={[0, yOffset, 0.47]}>
-              <boxGeometry args={[0.56, 0.06, 0.02]} />
+              <boxGeometry args={[0.56, 0.07, 0.025]} />
               <meshStandardMaterial
-                color={rack.active || slotIdx === 3 ? "#facc15" : "#22c55e"}
+                color={rack.active || slotIdx === 3 ? "#ffd60a" : "#22c55e"}
                 emissive={rack.active || slotIdx === 3 ? "#facc15" : "#22c55e"}
-                emissiveIntensity={rack.active ? 1.1 : 0.65}
+                emissiveIntensity={rack.active ? 1.65 : 1.1}
               />
             </mesh>
           ))}
@@ -204,13 +204,13 @@ function DatacenterTopologyRig({ paused }: { paused: boolean }) {
 
       {/* Interconnect Fiber Bus + Traveling Pulse Nodes */}
       <mesh position={[0, -1.28, 0.95]}>
-        <boxGeometry args={[4.4, 0.03, 0.03]} />
-        <meshBasicMaterial color="#facc15" transparent opacity={0.65} />
+        <boxGeometry args={[4.4, 0.04, 0.04]} />
+        <meshBasicMaterial color="#facc15" transparent opacity={0.9} />
       </mesh>
       <group ref={pulseNodesRef}>
         {[0, 1, 2].map((n) => (
           <mesh key={n} position={[-2, -1.28, 0.95]}>
-            <sphereGeometry args={[0.075, 12, 12]} />
+            <sphereGeometry args={[0.095, 14, 14]} />
             <meshBasicMaterial color="#ffd60a" />
           </mesh>
         ))}
@@ -244,10 +244,11 @@ export default function Hero3DSceneInner({
         }
         className="h-full w-full"
       >
-        <ambientLight intensity={0.45} />
-        <directionalLight position={[5, 6, 5]} intensity={1.65} color="#fffbeb" />
-        <directionalLight position={[-5, -2, -4]} intensity={0.95} color="#facc15" />
-        <pointLight position={[0, 2.5, 3]} intensity={1.1} color="#ffd60a" distance={10} />
+        <hemisphereLight args={["#f4f4f5", "#18181b", 1.15]} />
+        <ambientLight intensity={0.75} />
+        <directionalLight position={[5, 6, 6]} intensity={2.4} color="#fffbeb" />
+        <directionalLight position={[-5, -1, 4]} intensity={1.6} color="#facc15" />
+        <pointLight position={[0, 2.5, 4]} intensity={2.1} color="#ffd60a" distance={14} />
 
         <Suspense fallback={null}>
           {variant === "datacenter" ? (

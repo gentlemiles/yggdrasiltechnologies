@@ -32,3 +32,9 @@ pnpm db:push
 pnpm db:seed
 pnpm dev
 ```
+
+## Documentation
+
+- [DESIGN.md](./DESIGN.md) — Obsidian Black & Electric Yellow Design System Specification
+- [DEPLOYMENT_CUTOVER_RUNBOOK.md](./DEPLOYMENT_CUTOVER_RUNBOOK.md) — GitHub Push, Neon Setup & Hostinger AI Builder Cutover (with Email DNS Protection)
+

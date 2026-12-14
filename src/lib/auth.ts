@@ -59,6 +59,15 @@ export type AdminSessionResult = Awaited<ReturnType<ReturnType<typeof getAuth>["
  * Rejects unauthenticated or deactivated accounts before any database mutation runs.
  */
 export async function requireAdminSession() {
+  const dbUrl = process.env.DATABASE_URL;
+  if (!dbUrl || dbUrl.includes("REPLACE_PASSWORD") || dbUrl.includes("ep-example")) {
+    return {
+      authorized: false as const,
+      status: 401 as const,
+      error: "Authentication required (database session store not configured).",
+    };
+  }
+
   const auth = getAuth();
   const session = await auth.api.getSession({
     headers: await headers(),
